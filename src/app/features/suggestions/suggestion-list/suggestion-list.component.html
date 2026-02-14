@@ -1,0 +1,101 @@
+<div class="container mt-4">
+
+  <!-- Titre + Barre de recherche -->
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="text-center">Liste des suggestions</h2>
+    </div>
+  </div>
+
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-8 col-lg-6">
+      <div class="input-group">
+        <input type="text"
+               class="form-control"
+               placeholder="Rechercher par titre ou catégorie..."
+               [(ngModel)]="searchTerm">
+        <button class="btn btn-outline-secondary" type="button" (click)="searchTerm = ''">
+          Effacer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des suggestions -->
+  <div class="row">
+    <div class="col-12" *ngIf="filteredSuggestions.length === 0; else listContent">
+      <div class="alert alert-info text-center">
+        Aucune suggestion ne correspond à votre recherche
+      </div>
+    </div>
+
+    <ng-template #listContent>
+      <div class="col-md-6 col-lg-4 mb-4" *ngFor="let suggestion of filteredSuggestions">
+
+        <div class="card h-100 shadow-sm">
+
+          <div class="card-body d-flex flex-column">
+
+            <h5 class="card-title">{{ suggestion.title }}</h5>
+
+            <p class="card-text text-muted flex-grow-1">
+              {{ suggestion.description }}
+            </p>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge bg-secondary">{{ suggestion.category }}</span>
+              <small class="text-muted">{{ suggestion.date | date:'dd/MM/yyyy' }}</small>
+            </div>
+
+            <div class="mb-3">
+              <span class="badge me-2"
+                    [ngClass]="{
+                      'bg-success': suggestion.status === 'acceptee',
+                      'bg-danger': suggestion.status === 'refusee',
+                      'bg-warning text-dark': suggestion.status === 'en_attente'
+                    }">
+                {{ suggestion.status | titlecase }}
+              </span>
+
+              <span *ngIf="suggestion.nbLikes > 0" class="badge bg-primary">
+                {{ suggestion.nbLikes }} like{{ suggestion.nbLikes > 1 ? 's' : '' }}
+              </span>
+            </div>
+
+            <!-- Boutons d'action (cachés si status = refusee) -->
+            <div class="mt-auto" *ngIf="suggestion.status !== 'refusee'">
+              <button class="btn btn-outline-primary btn-sm me-2"
+                      (click)="likeSuggestion(suggestion)">
+                ❤️ Like
+              </button>
+
+              <button class="btn btn-outline-secondary btn-sm me-2"
+                      (click)="addToFavorites(suggestion)">
+                ⭐ Favoris
+              </button>
+
+              <!-- BOUTON DÉTAILS → route paramétrée -->
+              <button class="btn btn-info btn-sm"
+                      [routerLink]="[suggestion.id]">
+                Détails →
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Liste des favoris (optionnel – bonus) -->
+  <div class="mt-5" *ngIf="favorites.length > 0">
+    <h4 class="text-center">Mes favoris ({{ favorites.length }})</h4>
+    <ul class="list-group">
+      <li class="list-group-item" *ngFor="let fav of favorites">
+        {{ fav.title }} <small class="text-muted">({{ fav.category }})</small>
+      </li>
+    </ul>
+  </div>
+
+</div>

@@ -1,0 +1,63 @@
+<!-- src/app/features/suggestions/suggestion-details/suggestion-details.component.html -->
+
+<div class="container mt-5" *ngIf="suggestion; else notFound">
+
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">{{ suggestion.title }}</h3>
+    </div>
+
+    <div class="card-body">
+
+      <div class="row">
+        <div class="col-md-8">
+          <p><strong>Description :</strong></p>
+          <p class="lead">{{ suggestion.description }}</p>
+
+          <div class="row mt-4">
+            <div class="col-sm-4">
+              <strong>Catégorie</strong><br>
+              <span class="badge bg-info fs-6">{{ suggestion.category }}</span>
+            </div>
+            <div class="col-sm-4">
+              <strong>Date</strong><br>
+              <span class="fs-6">{{ suggestion.date | date:'dd MMMM yyyy' }}</span>
+            </div>
+            <div class="col-sm-4">
+              <strong>Statut</strong><br>
+              <span class="badge fs-6"
+                    [ngClass]="{
+                      'bg-success': suggestion.status === 'acceptee',
+                      'bg-danger': suggestion.status === 'refusee',
+                      'bg-warning text-dark': suggestion.status === 'en_attente'
+                    }">
+                {{ suggestion.status | titlecase }}
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <strong>Nombre de likes :</strong>
+            <span class="badge bg-primary fs-5 ms-2">{{ suggestion.nbLikes }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+      <button class="btn btn-secondary" (click)="goBack()">
+        ← Retour à la liste des suggestions
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Message si suggestion non trouvée -->
+<ng-template #notFound>
+  <div class="alert alert-danger text-center mt-5">
+    <h4>Suggestion non trouvée</h4>
+    <p>L'identifiant demandé n'existe pas.</p>
+    <button class="btn btn-primary" (click)="goBack()">Retour à la liste</button>
+  </div>
+</ng-template>

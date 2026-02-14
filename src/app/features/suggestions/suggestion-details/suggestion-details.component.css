@@ -1,0 +1,8 @@
+/* src/app/features/suggestions/suggestion-details/suggestion-details.component.css */
+.card {
+  border-radius: 12px;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0;
+}

@@ -1,0 +1,34 @@
+<header class="bg-primary text-white py-3 mb-4">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+      <div class="mb-2 mb-md-0">
+        <h1 class="mb-0 h3">{{ appTitle }}</h1>
+        <p class="mb-0 small">Plateforme de gestion des suggestions</p>
+      </div>
+      
+      <nav>
+        <ul class="nav">
+          <li class="nav-item">
+            <a 
+              routerLink="/home" 
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{exact: true}"
+              class="nav-link text-white px-3"
+            >
+              <i class="bi bi-house-door-fill"></i> Accueil
+            </a>
+          </li>
+          <li class="nav-item">
+            <a 
+              routerLink="/suggestions"
+              routerLinkActive="active"
+              class="nav-link text-white px-3"
+            >
+              <i class="bi bi-lightbulb-fill"></i> Suggestions
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
